@@ -1,0 +1,100 @@
+{% extends 'ingressos/base.html' %}
+
+{% block title %}Selecionar Poltrona - Sistema de Venda de Ingressos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-chair"></i> Selecionar Poltrona - Passo 2 de 3
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>Informações da Compra:</h5>
+                    <ul class="mb-0">
+                        <li><strong>Peça:</strong> {{ peca.nome }}</li>
+                        <li><strong>Sessão:</strong> {{ sessao.get_periodo_display }}</li>
+                        <li><strong>Área:</strong> {{ area.get_nome_display }}</li>
+                        <li><strong>Valor:</strong> R$ {{ area.preco }}</li>
+                    </ul>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-light">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="mb-0">
+                                    <i class="bi bi-info-circle"></i> Disponibilidade
+                                </h6>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <span class="badge bg-success">
+                                    <i class="bi bi-check-circle"></i> {{ disponiveis }} Disponíveis
+                                </span>
+                                <span class="badge bg-danger">
+                                    <i class="bi bi-x-circle"></i> {{ poltronas_ocupadas|length }} Ocupadas
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <h5><i class="bi bi-tv"></i> PALCO</h5>
+                            <hr>
+                        </div>
+
+                        {% if disponiveis == 0 %}
+                            <div class="alert alert-warning text-center">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                Desculpe, não há poltronas disponíveis para esta área nesta sessão.
+                            </div>
+                        {% else %}
+                            <div class="d-flex flex-wrap justify-content-center">
+                                {% for poltrona in poltronas_disponiveis %}
+                                    <form method="post" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="poltrona_id" value="{{ poltrona.id }}">
+                                        <button type="submit" class="btn poltrona-btn poltrona-disponivel"
+                                                title="Poltrona {{ poltrona.numero }} - Disponível">
+                                            {{ poltrona.numero }}
+                                        </button>
+                                    </form>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'comprar_ingresso' %}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Voltar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <i class="bi bi-question-circle"></i> Legenda
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <button class="btn poltrona-btn poltrona-disponivel" disabled>
+                            <i class="bi bi-check"></i>
+                        </button>
+                        <span>Disponível - Clique para selecionar</span>
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn poltrona-btn poltrona-ocupada" disabled>
+                            <i class="bi bi-x"></i>
+                        </button>
+                        <span>Ocupada - Indisponível</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

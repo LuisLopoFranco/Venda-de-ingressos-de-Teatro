@@ -1,0 +1,110 @@
+{% extends 'ingressos/base.html' %}
+
+{% block title %}Comprar Ingresso - Sistema de Venda de Ingressos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-cart-plus"></i> Comprar Ingresso - Passo 1 de 3
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label for="{{ form.cpf.id_for_label }}" class="form-label">
+                            <i class="bi bi-person-badge"></i> {{ form.cpf.label }}
+                        </label>
+                        {{ form.cpf }}
+                        {% if form.cpf.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.cpf.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <small class="form-text text-muted">Digite o CPF no formato: 000.000.000-00</small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.peca.id_for_label }}" class="form-label">
+                            <i class="bi bi-film"></i> {{ form.peca.label }}
+                        </label>
+                        {{ form.peca }}
+                        {% if form.peca.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.peca.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.sessao.id_for_label }}" class="form-label">
+                            <i class="bi bi-clock"></i> {{ form.sessao.label }}
+                        </label>
+                        {{ form.sessao }}
+                        {% if form.sessao.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.sessao.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.area.id_for_label }}" class="form-label">
+                            <i class="bi bi-geo-alt"></i> {{ form.area.label }}
+                        </label>
+                        {{ form.area }}
+                        {% if form.area.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.area.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'home' %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Voltar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            Próximo <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <i class="bi bi-info-circle"></i> Informações
+            </div>
+            <div class="card-body">
+                <h6>Preços por Área:</h6>
+                <ul>
+                    <li>Plateia A: R$ 40,00</li>
+                    <li>Plateia B: R$ 60,00</li>
+                    <li>Camarote: R$ 80,00</li>
+                    <li>Frisa: R$ 120,00</li>
+                    <li>Balcão Nobre: R$ 250,00</li>
+                </ul>
+                <hr>
+                <h6>Processo de Compra:</h6>
+                <ol>
+                    <li>Preencha seus dados e escolha a peça, sessão e área</li>
+                    <li>Selecione uma poltrona disponível</li>
+                    <li>Confirme sua compra</li>
+                    <li>Receba seu comprovante</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

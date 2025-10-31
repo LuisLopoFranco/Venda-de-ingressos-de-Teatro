@@ -1,0 +1,204 @@
+{% extends 'ingressos/base.html' %}
+
+{% block title %}Relatórios e Estatísticas - Sistema de Venda de Ingressos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-graph-up-arrow"></i> Relatórios e Estatísticas de Vendas
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card bg-primary text-white h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-ticket-perforated display-4"></i>
+                                <h3 class="mt-3">{{ total_ingressos_vendidos }}</h3>
+                                <p class="mb-0">Total de Ingressos Vendidos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-success text-white h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-currency-dollar display-4"></i>
+                                <h3 class="mt-3">R$ {{ receita_total_geral|floatformat:2 }}</h3>
+                                <p class="mb-0">Receita Total</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <i class="bi bi-trophy"></i> Peças Mais e Menos Vendidas
+                            </div>
+                            <div class="card-body">
+                                {% if peca_mais_vendida %}
+                                    <h6><i class="bi bi-arrow-up-circle text-success"></i> Mais Vendida:</h6>
+                                    <div class="alert alert-success">
+                                        <strong>{{ peca_mais_vendida.nome }}</strong><br>
+                                        <small>{{ peca_mais_vendida.total_vendas }} ingressos vendidos</small>
+                                    </div>
+                                {% else %}
+                                    <div class="alert alert-warning">Nenhuma venda registrada</div>
+                                {% endif %}
+
+                                {% if peca_menos_vendida and peca_mais_vendida.id != peca_menos_vendida.id %}
+                                    <h6><i class="bi bi-arrow-down-circle text-danger"></i> Menos Vendida:</h6>
+                                    <div class="alert alert-danger">
+                                        <strong>{{ peca_menos_vendida.nome }}</strong><br>
+                                        <small>{{ peca_menos_vendida.total_vendas }} ingressos vendidos</small>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-warning text-dark">
+                                <i class="bi bi-clock"></i> Sessões com Maior e Menor Ocupação
+                            </div>
+                            <div class="card-body">
+                                {% if sessao_mais_ocupada %}
+                                    <h6><i class="bi bi-arrow-up-circle text-success"></i> Mais Ocupada:</h6>
+                                    <div class="alert alert-success">
+                                        <strong>{{ sessao_mais_ocupada.get_periodo_display }}</strong><br>
+                                        <small>{{ sessao_mais_ocupada.total_vendas }} ingressos vendidos</small>
+                                    </div>
+                                {% else %}
+                                    <div class="alert alert-warning">Nenhuma venda registrada</div>
+                                {% endif %}
+
+                                {% if sessao_menos_ocupada and sessao_mais_ocupada.id != sessao_menos_ocupada.id %}
+                                    <h6><i class="bi bi-arrow-down-circle text-danger"></i> Menos Ocupada:</h6>
+                                    <div class="alert alert-danger">
+                                        <strong>{{ sessao_menos_ocupada.get_periodo_display }}</strong><br>
+                                        <small>{{ sessao_menos_ocupada.total_vendas }} ingressos vendidos</small>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-4">
+                        <div class="card">
+                            <div class="card-header bg-success text-white">
+                                <i class="bi bi-cash-stack"></i> Combinações Peça/Sessão por Lucratividade
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        {% if combinacao_mais_lucrativa %}
+                                            <h6><i class="bi bi-arrow-up-circle text-success"></i> Mais Lucrativa:</h6>
+                                            <div class="alert alert-success">
+                                                <strong>{{ combinacao_mais_lucrativa.peca__nome }}</strong> -
+                                                {% if combinacao_mais_lucrativa.sessao__periodo == 'MANHA' %}Manhã
+                                                {% elif combinacao_mais_lucrativa.sessao__periodo == 'TARDE' %}Tarde
+                                                {% else %}Noite{% endif %}<br>
+                                                <small>
+                                                    Receita: R$ {{ combinacao_mais_lucrativa.receita_total|floatformat:2 }}<br>
+                                                    Ingressos: {{ combinacao_mais_lucrativa.total_ingressos }}
+                                                </small>
+                                            </div>
+                                        {% else %}
+                                            <div class="alert alert-warning">Nenhuma venda registrada</div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-6">
+                                        {% if combinacao_menos_lucrativa %}
+                                            <h6><i class="bi bi-arrow-down-circle text-danger"></i> Menos Lucrativa:</h6>
+                                            <div class="alert alert-danger">
+                                                <strong>{{ combinacao_menos_lucrativa.peca__nome }}</strong> -
+                                                {% if combinacao_menos_lucrativa.sessao__periodo == 'MANHA' %}Manhã
+                                                {% elif combinacao_menos_lucrativa.sessao__periodo == 'TARDE' %}Tarde
+                                                {% else %}Noite{% endif %}<br>
+                                                <small>
+                                                    Receita: R$ {{ combinacao_menos_lucrativa.receita_total|floatformat:2 }}<br>
+                                                    Ingressos: {{ combinacao_menos_lucrativa.total_ingressos }}
+                                                </small>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-4">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <i class="bi bi-bar-chart"></i> Receita por Peça
+                            </div>
+                            <div class="card-body">
+                                {% if lucro_por_peca %}
+                                    <div class="alert alert-info">
+                                        <i class="bi bi-info-circle"></i>
+                                        <strong>Receita Média por Peça:</strong> R$ {{ lucro_medio_geral|floatformat:2 }}
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-hover">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th><i class="bi bi-film"></i> Peça</th>
+                                                    <th class="text-center"><i class="bi bi-ticket"></i> Ingressos</th>
+                                                    <th class="text-end"><i class="bi bi-currency-dollar"></i> Receita Total</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for peca in lucro_por_peca %}
+                                                    <tr>
+                                                        <td><strong>{{ peca.nome }}</strong></td>
+                                                        <td class="text-center">
+                                                            <span class="badge bg-primary">{{ peca.total_ingressos }}</span>
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <strong class="text-success">R$ {{ peca.receita_total|floatformat:2 }}</strong>
+                                                        </td>
+                                                    </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% else %}
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-triangle"></i>
+                                        Nenhuma venda registrada ainda.
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'home' %}" class="btn btn-primary">
+                        <i class="bi bi-house"></i> Voltar ao Início
+                    </a>
+                    <button onclick="window.print()" class="btn btn-secondary">
+                        <i class="bi bi-printer"></i> Imprimir Relatório
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @media print {
+        .navbar, footer, .btn {
+            display: none !important;
+        }
+    }
+</style>
+{% endblock %}

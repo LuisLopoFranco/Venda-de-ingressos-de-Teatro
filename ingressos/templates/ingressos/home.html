@@ -1,0 +1,135 @@
+{% extends 'ingressos/base.html' %}
+
+{% block title %}Início - Sistema de Venda de Ingressos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header text-center">
+                <i class="bi bi-masks-theater"></i> Bem-vindo ao Sistema de Venda de Ingressos
+            </div>
+            <div class="card-body text-center p-5">
+                <h2 class="mb-4">Escolha uma opção</h2>
+                <div class="row justify-content-center">
+                    <div class="col-md-5 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body d-flex flex-column align-items-center justify-content-center p-5">
+                                <i class="bi bi-cart-plus display-1 text-primary mb-4"></i>
+                                <h3 class="card-title">Comprar Ingresso</h3>
+                                <p class="card-text text-muted mb-4">
+                                    Adquira seu ingresso para as melhores peças teatrais
+                                </p>
+                                <a href="{% url 'comprar_ingresso' %}" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-ticket-perforated"></i> Comprar Agora
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body d-flex flex-column align-items-center justify-content-center p-5">
+                                <i class="bi bi-graph-up-arrow display-1 text-success mb-4"></i>
+                                <h3 class="card-title">Relatórios</h3>
+                                <p class="card-text text-muted mb-4">
+                                    Visualize estatísticas e relatórios de vendas
+                                </p>
+                                <a href="{% url 'relatorios' %}" class="btn btn-success btn-lg">
+                                    <i class="bi bi-file-earmark-bar-graph"></i> Ver Relatórios
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if pecas_ativas %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-film"></i> Peças em Cartaz
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for peca in pecas_ativas %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ peca.nome }}</h5>
+                                <p class="card-text text-muted">
+                                    <i class="bi bi-clock"></i> Duração: {{ peca.duracao }} minutos
+                                </p>
+                                {% if peca.descricao %}
+                                <p class="card-text">{{ peca.descricao|truncatewords:20 }}</p>
+                                {% endif %}
+                                <a href="{% url 'comprar_ingresso' %}" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-cart-plus"></i> Comprar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-info-circle"></i> Informações do Teatro
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Áreas Disponíveis</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Plateia A
+                                <span class="badge bg-primary">25 lugares - R$ 40,00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Plateia B
+                                <span class="badge bg-primary">100 lugares - R$ 60,00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Frisa
+                                <span class="badge bg-primary">30 lugares - R$ 120,00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Camarote
+                                <span class="badge bg-primary">50 lugares - R$ 80,00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Balcão Nobre
+                                <span class="badge bg-primary">50 lugares - R$ 250,00</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Sessões Disponíveis</h5>
+                        <div class="alert alert-info">
+                            <ul class="mb-0">
+                                <li><strong>Manhã:</strong> Sessões matinais</li>
+                                <li><strong>Tarde:</strong> Sessões vespertinas</li>
+                                <li><strong>Noite:</strong> Sessões noturnas</li>
+                            </ul>
+                        </div>
+                        <h5 class="mt-3">Capacidade Total</h5>
+                        <div class="alert alert-success">
+                            <i class="bi bi-people-fill"></i> <strong>255 poltronas</strong> disponíveis no teatro
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
